@@ -1,11 +1,35 @@
+"use client";
 import type { ReactNode } from 'react';
+import { Box, Typography } from '@mui/material';
 
 export default function DiceLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-svh bg-neutral-950 text-neutral-100">
-      <div className="max-w-5xl mx-auto px-4 py-6">{children}</div>
-    </div>
+    <Box 
+      sx={{ 
+        minHeight: '100vh', 
+        backgroundColor: '#2b394b',
+        padding: 3
+      }}
+    >
+      <Box sx={{ maxWidth: '1280px' }}>
+        <Box sx={{ marginBottom: 4 }}>
+          <Typography 
+            variant="h3" 
+            sx={{ 
+              color: 'white', 
+              fontWeight: 'bold', 
+              marginBottom: 1,
+              textShadow: '0 2px 4px rgba(0,0,0,0.3)'
+            }}
+          >
+            Dice Game
+          </Typography>
+          <Typography variant="body1" sx={{ color: '#64748b' }}>
+            Roll the dice and win big!
+          </Typography>
+        </Box>
+        {children}
+      </Box>
+    </Box>
   );
 }
-
-

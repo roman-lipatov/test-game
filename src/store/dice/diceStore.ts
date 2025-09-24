@@ -75,6 +75,8 @@ export const useDiceStore = create<DiceStore>()(
       if (amount <= 0 || amount > balance) return;
       set((s) => void (s.rolling = true));
       try {
+        await new Promise(resolve => setTimeout(resolve, 4000));
+        
         const res = await postDiceRoll({ amount, target, side, currency }, balance);
         set((state) => {
           state.balance = res.balanceAfter;
